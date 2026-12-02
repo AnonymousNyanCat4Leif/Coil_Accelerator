@@ -5,10 +5,15 @@
  * Author : Micha
  */ 
 
+#define F_CPU 16000000UL
+#define BAUD 9600
+#define MYUBRR (F_CPU/16/BAUD - 1)
+
 #include <avr/io.h>
 #include <avr/interrupt.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include "ADC.h"
 #include "PWM.h"
 #include "speed.h"
@@ -32,18 +37,22 @@ typedef enum
 
 volatile Fire_Stages fire = Stage1;
 
+volatile uint8_t pulse_active = 0;
+
+void Pins_Init(void);
+
 
 
 int main(void)
 {
-	USART_Init();
+	USART_Init(MYUBRR);
 	pwm_Init();
 	ADC_Init();
 	Pins_Init();
 	sei();
 	
-	uint8_t Bank1 = 0;					//The voltage on the first capacitor bank
-	uint8_t shunt1 = 0;					//The voltage on the first coil
+	uint16_t Bank1 = 0;					//The voltage on the first capacitor bank
+	uint16_t shunt1 = 0;				//The voltage on the first coil
 	
 	
     while (1) 
@@ -58,15 +67,17 @@ int main(void)
 				PORTB |= (1 << PB0);						//Safety LED is lit
 				if (PINC & (1 << PC0))
 				{
-					sate = State_idle;
+					state = State_idle;
 				}
-			case State_idle;
+				break;
+			case State_idle:
 				PORTD &= ~(1 << PD4);						//Stop the capacitor from discharging
 				PORTB &= ~(1 << PB0);						//Turn off the safety LED
 				if (!(PIND & (1 << PD2)) && !(PIND & (1 << PD6)))	//if both buttons are pressed start charging
 				{
 					state = State_Charging;
 				}
+				break;
 			case State_Charging:
 				PORTB |= (1 << PB1);						//Charging LED lit
 				pwm_set_speed(50);							//Start charging.
@@ -74,6 +85,7 @@ int main(void)
 				{
 					state = State_Ready;
 				}
+				break;
 			case State_Ready:
 				PORTB &= ~(1 << PB1);
 				PORTB |= (1 << PB2);						//change LEDs to signal that we are ready to fire
@@ -88,20 +100,49 @@ int main(void)
 				{
 					state = State_Fire;
 				}
+				break;
 			case State_Fire:
-				// timer to turn off the coil inserted here
+				PORTB &= ~(1 << PB2);
+				
+				if (!pulse_active)
+				{
+					pulse_active = 1;
+
+					PORTD |= (1 << PD3);    // Output HIGH
+
+					TCNT0 = 0;
+					OCR0  = 124;            // 125 counts = 2 ms
+					TIFR |= (1 << OCF0);    // Clear flag
+
+					TIMSK |= (1 << OCIE0);  // Enable compare interrupt
+
+					TCCR0 = (1 << WGM01) | (1 << CS02);    // CTC mode and a prescaler of 256
+				}
+				break;
+				
 		}
 				
     }
 }
 
+ISR(TIMER0_COMP_vect)
+{
+	PORTD &= ~(1 << PD3);   // Output LOW
 
-int Pins_Init()
+	TCCR0 = 0;              // Stop timer
+	TIMSK &= ~(1 << OCIE0);
+
+	pulse_active = 0;
+	state = State_idle;
+}
+
+void Pins_Init(void)
 {
 	DDRD |= (1 << PD4);										//The safety output is set 
 	DDRB |= (1 << PB0) | (1 << PB1) | (1 << PB2);			//The LEDs are sat as outputs 
 	DDRC &= ~(1 << PC0);									//Safety switch sat as input
 	DDRD &= ~((1 << PD2) | (1 << PD6));						//Trigger buttons as inputs 
 	PORTD |= (1 << PD2) | (1 << PD6);						//Enable pull ups 
+	DDRD |= (1 << PD3);										// set trigger output
 }
 

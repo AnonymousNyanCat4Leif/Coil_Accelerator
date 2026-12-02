@@ -1,0 +1,649 @@
+
+GccApplication1.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000364  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000000  00800060  00800060  000003d8  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          0000010b  00800060  00800060  000003d8  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  000003d8  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000408  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000100  00000000  00000000  00000444  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00000b6e  00000000  00000000  00000544  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 00000863  00000000  00000000  000010b2  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   000007a7  00000000  00000000  00001915  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  000001f0  00000000  00000000  000020bc  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    000004df  00000000  00000000  000022ac  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00000256  00000000  00000000  0000278b  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 000000b0  00000000  00000000  000029e1  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+   4:	0c 94 76 00 	jmp	0xec	; 0xec <__vector_1>
+   8:	0c 94 98 00 	jmp	0x130	; 0x130 <__vector_2>
+   c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  10:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  14:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  18:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  1c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  20:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  24:	0c 94 5f 00 	jmp	0xbe	; 0xbe <__vector_9>
+  28:	0c 94 0b 01 	jmp	0x216	; 0x216 <__vector_10>
+  2c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  30:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  34:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  38:	0c 94 d2 00 	jmp	0x1a4	; 0x1a4 <__vector_14>
+  3c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  40:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  44:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  48:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  4c:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+  50:	0c 94 3c 00 	jmp	0x78	; 0x78 <__bad_interrupt>
+
+00000054 <__ctors_end>:
+  54:	11 24       	eor	r1, r1
+  56:	1f be       	out	0x3f, r1	; 63
+  58:	cf e5       	ldi	r28, 0x5F	; 95
+  5a:	d8 e0       	ldi	r29, 0x08	; 8
+  5c:	de bf       	out	0x3e, r29	; 62
+  5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_clear_bss>:
+  60:	21 e0       	ldi	r18, 0x01	; 1
+  62:	a0 e6       	ldi	r26, 0x60	; 96
+  64:	b0 e0       	ldi	r27, 0x00	; 0
+  66:	01 c0       	rjmp	.+2      	; 0x6a <.do_clear_bss_start>
+
+00000068 <.do_clear_bss_loop>:
+  68:	1d 92       	st	X+, r1
+
+0000006a <.do_clear_bss_start>:
+  6a:	ab 36       	cpi	r26, 0x6B	; 107
+  6c:	b2 07       	cpc	r27, r18
+  6e:	e1 f7       	brne	.-8      	; 0x68 <.do_clear_bss_loop>
+  70:	0e 94 36 01 	call	0x26c	; 0x26c <main>
+  74:	0c 94 b0 01 	jmp	0x360	; 0x360 <_exit>
+
+00000078 <__bad_interrupt>:
+  78:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+0000007c <ADC_Init>:
+
+#include "adc.h"
+
+void ADC_Init(void)
+{
+	ADMUX = 0;		// AVCC reference
+  7c:	17 b8       	out	0x07, r1	; 7
+	ADCSRA = (1 << ADEN) |		// Enables the ADC
+  7e:	87 e8       	ldi	r24, 0x87	; 135
+  80:	86 b9       	out	0x06, r24	; 6
+  82:	08 95       	ret
+
+00000084 <ADC_Read>:
+	(1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);		// Sets prescaler to 128 -> ADC at 128 kHz
+}
+
+uint16_t ADC_Read(uint8_t channel)
+{
+	ADMUX = (ADMUX & 0xF0) | (channel & 0x0F);	// Select channel
+  84:	97 b1       	in	r25, 0x07	; 7
+  86:	90 7f       	andi	r25, 0xF0	; 240
+  88:	8f 70       	andi	r24, 0x0F	; 15
+  8a:	89 2b       	or	r24, r25
+  8c:	87 b9       	out	0x07, r24	; 7
+	ADCSRA |= (1 << ADSC);						// Start conversion
+  8e:	86 b1       	in	r24, 0x06	; 6
+  90:	80 64       	ori	r24, 0x40	; 64
+  92:	86 b9       	out	0x06, r24	; 6
+	while (ADCSRA & (1 << ADSC));
+  94:	36 99       	sbic	0x06, 6	; 6
+  96:	fe cf       	rjmp	.-4      	; 0x94 <ADC_Read+0x10>
+	return ADCW;								// Return 10-bit result
+  98:	84 b1       	in	r24, 0x04	; 4
+  9a:	95 b1       	in	r25, 0x05	; 5
+  9c:	08 95       	ret
+
+0000009e <pwm_Init>:
+#include "pwm.h"
+
+void pwm_Init(void)
+{
+	// Set PD7 (OC2) as output
+	DDRD |= (1<< PD7);
+  9e:	81 b3       	in	r24, 0x11	; 17
+  a0:	80 68       	ori	r24, 0x80	; 128
+  a2:	81 bb       	out	0x11, r24	; 17
+	
+	// Set fast PWM mode (Mode 3)
+	TCCR2 |= (1<< WGM21) | (1<< WGM20);
+  a4:	85 b5       	in	r24, 0x25	; 37
+  a6:	88 64       	ori	r24, 0x48	; 72
+  a8:	85 bd       	out	0x25, r24	; 37
+	
+	// non-inverting
+	TCCR2 |= (1<< COM21);
+  aa:	85 b5       	in	r24, 0x25	; 37
+  ac:	80 62       	ori	r24, 0x20	; 32
+  ae:	85 bd       	out	0x25, r24	; 37
+	
+	// Prescaler = 64 -> PWM frequency = 976 (CS21 for a prescaler of 8)
+	TCCR2 |= (1<< CS22);
+  b0:	85 b5       	in	r24, 0x25	; 37
+  b2:	84 60       	ori	r24, 0x04	; 4
+  b4:	85 bd       	out	0x25, r24	; 37
+	
+	// init motor
+	OCR2 = 0;
+  b6:	13 bc       	out	0x23, r1	; 35
+  b8:	08 95       	ret
+
+000000ba <pwm_set_speed>:
+}
+
+void pwm_set_speed(uint8_t duty)
+{
+	// duty in [0; 255]
+	OCR2 = duty;
+  ba:	83 bd       	out	0x23, r24	; 35
+  bc:	08 95       	ret
+
+000000be <__vector_9>:
+	GICR |= (1 << INT0); //GICR mask register, enable INT0. INT1 will be used later, the ball first has to past the first CNY70
+	sei(); //Enable global interrupts
+}
+
+ISR(TIMER1_OVF_vect)
+{
+  be:	1f 92       	push	r1
+  c0:	0f 92       	push	r0
+  c2:	0f b6       	in	r0, 0x3f	; 63
+  c4:	0f 92       	push	r0
+  c6:	11 24       	eor	r1, r1
+  c8:	8f 93       	push	r24
+  ca:	9f 93       	push	r25
+	overflow_count++; //Counts the number om Timer1 overflows
+  cc:	80 91 65 00 	lds	r24, 0x0065	; 0x800065 <overflow_count>
+  d0:	90 91 66 00 	lds	r25, 0x0066	; 0x800066 <overflow_count+0x1>
+  d4:	01 96       	adiw	r24, 0x01	; 1
+  d6:	90 93 66 00 	sts	0x0066, r25	; 0x800066 <overflow_count+0x1>
+  da:	80 93 65 00 	sts	0x0065, r24	; 0x800065 <overflow_count>
+}
+  de:	9f 91       	pop	r25
+  e0:	8f 91       	pop	r24
+  e2:	0f 90       	pop	r0
+  e4:	0f be       	out	0x3f, r0	; 63
+  e6:	0f 90       	pop	r0
+  e8:	1f 90       	pop	r1
+  ea:	18 95       	reti
+
+000000ec <__vector_1>:
+
+ISR(INT0_vect) //First CNY70 -> Starts measurement
+{
+  ec:	1f 92       	push	r1
+  ee:	0f 92       	push	r0
+  f0:	0f b6       	in	r0, 0x3f	; 63
+  f2:	0f 92       	push	r0
+  f4:	11 24       	eor	r1, r1
+  f6:	8f 93       	push	r24
+	GICR &= ~(1 << INT0); //Disable INT0
+  f8:	8b b7       	in	r24, 0x3b	; 59
+  fa:	8f 7b       	andi	r24, 0xBF	; 191
+  fc:	8b bf       	out	0x3b, r24	; 59
+	TCNT1 = 0; //Reset Timer1
+  fe:	1d bc       	out	0x2d, r1	; 45
+ 100:	1c bc       	out	0x2c, r1	; 44
+	overflow_count = 0;
+ 102:	10 92 66 00 	sts	0x0066, r1	; 0x800066 <overflow_count+0x1>
+ 106:	10 92 65 00 	sts	0x0065, r1	; 0x800065 <overflow_count>
+	
+	TIFR = (1 << TOV1); //Clear Timer1 overflow flag
+ 10a:	84 e0       	ldi	r24, 0x04	; 4
+ 10c:	88 bf       	out	0x38, r24	; 56
+	TIMSK |= (1 << TOIE1); //Enable Timer1 overflow interrupt
+ 10e:	89 b7       	in	r24, 0x39	; 57
+ 110:	84 60       	ori	r24, 0x04	; 4
+ 112:	89 bf       	out	0x39, r24	; 57
+	TCCR1B |= (1 << CS11) | (1 << CS10); //Start Timer1 with a prescaler 64
+ 114:	8e b5       	in	r24, 0x2e	; 46
+ 116:	83 60       	ori	r24, 0x03	; 3
+ 118:	8e bd       	out	0x2e, r24	; 46
+	
+	GIFR = (1 << INTF1); //Clear INT1 flag
+ 11a:	80 e8       	ldi	r24, 0x80	; 128
+ 11c:	8a bf       	out	0x3a, r24	; 58
+	GICR |= (1 << INT1); //Enable INT1
+ 11e:	8b b7       	in	r24, 0x3b	; 59
+ 120:	80 68       	ori	r24, 0x80	; 128
+ 122:	8b bf       	out	0x3b, r24	; 59
+}
+ 124:	8f 91       	pop	r24
+ 126:	0f 90       	pop	r0
+ 128:	0f be       	out	0x3f, r0	; 63
+ 12a:	0f 90       	pop	r0
+ 12c:	1f 90       	pop	r1
+ 12e:	18 95       	reti
+
+00000130 <__vector_2>:
+
+ISR(INT1_vect) //Second CNY70 -> Stops measurement
+{
+ 130:	1f 92       	push	r1
+ 132:	0f 92       	push	r0
+ 134:	0f b6       	in	r0, 0x3f	; 63
+ 136:	0f 92       	push	r0
+ 138:	11 24       	eor	r1, r1
+ 13a:	2f 93       	push	r18
+ 13c:	3f 93       	push	r19
+ 13e:	8f 93       	push	r24
+ 140:	9f 93       	push	r25
+ 142:	af 93       	push	r26
+ 144:	bf 93       	push	r27
+	GICR &= ~(1 << INT1); //Disable INT1
+ 146:	8b b7       	in	r24, 0x3b	; 59
+ 148:	8f 77       	andi	r24, 0x7F	; 127
+ 14a:	8b bf       	out	0x3b, r24	; 59
+	TCCR1B = 0; //Stop timer 1
+ 14c:	1e bc       	out	0x2e, r1	; 46
+	TIMSK &= ~(1 << TOIE1); //Disable overflow interrupt
+ 14e:	89 b7       	in	r24, 0x39	; 57
+ 150:	8b 7f       	andi	r24, 0xFB	; 251
+ 152:	89 bf       	out	0x39, r24	; 57
+	
+	elapsed_ticks = ((uint32_t)overflow_count * 65536UL) + TCNT1; //Calculate elapsed ticks and adds the timer
+ 154:	80 91 65 00 	lds	r24, 0x0065	; 0x800065 <overflow_count>
+ 158:	90 91 66 00 	lds	r25, 0x0066	; 0x800066 <overflow_count+0x1>
+ 15c:	a0 e0       	ldi	r26, 0x00	; 0
+ 15e:	b0 e0       	ldi	r27, 0x00	; 0
+ 160:	dc 01       	movw	r26, r24
+ 162:	99 27       	eor	r25, r25
+ 164:	88 27       	eor	r24, r24
+ 166:	2c b5       	in	r18, 0x2c	; 44
+ 168:	3d b5       	in	r19, 0x2d	; 45
+ 16a:	82 0f       	add	r24, r18
+ 16c:	93 1f       	adc	r25, r19
+ 16e:	a1 1d       	adc	r26, r1
+ 170:	b1 1d       	adc	r27, r1
+ 172:	80 93 61 00 	sts	0x0061, r24	; 0x800061 <elapsed_ticks>
+ 176:	90 93 62 00 	sts	0x0062, r25	; 0x800062 <elapsed_ticks+0x1>
+ 17a:	a0 93 63 00 	sts	0x0063, r26	; 0x800063 <elapsed_ticks+0x2>
+ 17e:	b0 93 64 00 	sts	0x0064, r27	; 0x800064 <elapsed_ticks+0x3>
+	
+	GICR &= ~(1 << INT0); // Disable global measurement until reset
+ 182:	8b b7       	in	r24, 0x3b	; 59
+ 184:	8f 7b       	andi	r24, 0xBF	; 191
+ 186:	8b bf       	out	0x3b, r24	; 59
+	
+	measurement_ready = 1; //New measurement
+ 188:	81 e0       	ldi	r24, 0x01	; 1
+ 18a:	80 93 60 00 	sts	0x0060, r24	; 0x800060 <__DATA_REGION_ORIGIN__>
+}
+ 18e:	bf 91       	pop	r27
+ 190:	af 91       	pop	r26
+ 192:	9f 91       	pop	r25
+ 194:	8f 91       	pop	r24
+ 196:	3f 91       	pop	r19
+ 198:	2f 91       	pop	r18
+ 19a:	0f 90       	pop	r0
+ 19c:	0f be       	out	0x3f, r0	; 63
+ 19e:	0f 90       	pop	r0
+ 1a0:	1f 90       	pop	r1
+ 1a2:	18 95       	reti
+
+000001a4 <__vector_14>:
+char tx_buffer[TX_BUFFER_SIZE];
+volatile uint8_t tx_write = 0;
+volatile uint8_t tx_read = 0;
+
+ISR(USART_UDRE_vect)
+{
+ 1a4:	1f 92       	push	r1
+ 1a6:	0f 92       	push	r0
+ 1a8:	0f b6       	in	r0, 0x3f	; 63
+ 1aa:	0f 92       	push	r0
+ 1ac:	11 24       	eor	r1, r1
+ 1ae:	8f 93       	push	r24
+ 1b0:	9f 93       	push	r25
+ 1b2:	ef 93       	push	r30
+ 1b4:	ff 93       	push	r31
+	if (tx_write != tx_read)
+ 1b6:	90 91 68 00 	lds	r25, 0x0068	; 0x800068 <tx_write>
+ 1ba:	80 91 67 00 	lds	r24, 0x0067	; 0x800067 <tx_read>
+ 1be:	98 17       	cp	r25, r24
+ 1c0:	a1 f0       	breq	.+40     	; 0x1ea <__vector_14+0x46>
+	{
+		UDR = tx_buffer[tx_read];
+ 1c2:	e0 91 67 00 	lds	r30, 0x0067	; 0x800067 <tx_read>
+ 1c6:	f0 e0       	ldi	r31, 0x00	; 0
+ 1c8:	e5 59       	subi	r30, 0x95	; 149
+ 1ca:	ff 4f       	sbci	r31, 0xFF	; 255
+ 1cc:	80 81       	ld	r24, Z
+ 1ce:	8c b9       	out	0x0c, r24	; 12
+		tx_read = (tx_read + 1) % TX_BUFFER_SIZE;
+ 1d0:	80 91 67 00 	lds	r24, 0x0067	; 0x800067 <tx_read>
+ 1d4:	90 e0       	ldi	r25, 0x00	; 0
+ 1d6:	01 96       	adiw	r24, 0x01	; 1
+ 1d8:	90 78       	andi	r25, 0x80	; 128
+ 1da:	99 23       	and	r25, r25
+ 1dc:	1c f4       	brge	.+6      	; 0x1e4 <__vector_14+0x40>
+ 1de:	01 97       	sbiw	r24, 0x01	; 1
+ 1e0:	9f 6f       	ori	r25, 0xFF	; 255
+ 1e2:	01 96       	adiw	r24, 0x01	; 1
+ 1e4:	80 93 67 00 	sts	0x0067, r24	; 0x800067 <tx_read>
+ 1e8:	03 c0       	rjmp	.+6      	; 0x1f0 <__vector_14+0x4c>
+	}
+	else
+	{
+		UCSRB &= ~(1 << UDRIE); // disable interrupt when buffer empty
+ 1ea:	8a b1       	in	r24, 0x0a	; 10
+ 1ec:	8f 7d       	andi	r24, 0xDF	; 223
+ 1ee:	8a b9       	out	0x0a, r24	; 10
+	}
+}
+ 1f0:	ff 91       	pop	r31
+ 1f2:	ef 91       	pop	r30
+ 1f4:	9f 91       	pop	r25
+ 1f6:	8f 91       	pop	r24
+ 1f8:	0f 90       	pop	r0
+ 1fa:	0f be       	out	0x3f, r0	; 63
+ 1fc:	0f 90       	pop	r0
+ 1fe:	1f 90       	pop	r1
+ 200:	18 95       	reti
+
+00000202 <USART_Init>:
+
+
+void USART_Init( unsigned int baud )
+{
+	/* Set TxD (PD1) as output*/
+	DDRD |= (1 << PD1);
+ 202:	21 b3       	in	r18, 0x11	; 17
+ 204:	22 60       	ori	r18, 0x02	; 2
+ 206:	21 bb       	out	0x11, r18	; 17
+	/* Set baud rate */
+	UBRRH = (unsigned char)(baud>>8);
+ 208:	90 bd       	out	0x20, r25	; 32
+	UBRRL = (unsigned char)baud;
+ 20a:	89 b9       	out	0x09, r24	; 9
+	/* Enable transmitter */
+	UCSRB = (1<<RXEN) | (1<<TXEN);
+ 20c:	88 e1       	ldi	r24, 0x18	; 24
+ 20e:	8a b9       	out	0x0a, r24	; 10
+	/* Set frame format: 8data, 1stop bit (|(1<<USBS) for 2stop bit)*/
+	UCSRC = (1<<URSEL)|(3<<UCSZ0);
+ 210:	86 e8       	ldi	r24, 0x86	; 134
+ 212:	80 bd       	out	0x20, r24	; 32
+ 214:	08 95       	ret
+
+00000216 <__vector_10>:
+				
+    }
+}
+
+ISR(TIMER0_COMP_vect)
+{
+ 216:	1f 92       	push	r1
+ 218:	0f 92       	push	r0
+ 21a:	0f b6       	in	r0, 0x3f	; 63
+ 21c:	0f 92       	push	r0
+ 21e:	11 24       	eor	r1, r1
+ 220:	8f 93       	push	r24
+	PORTD &= ~(1 << PD3);   // Output LOW
+ 222:	82 b3       	in	r24, 0x12	; 18
+ 224:	87 7f       	andi	r24, 0xF7	; 247
+ 226:	82 bb       	out	0x12, r24	; 18
+
+	TCCR0 = 0;              // Stop timer
+ 228:	13 be       	out	0x33, r1	; 51
+	TIMSK &= ~(1 << OCIE0);
+ 22a:	89 b7       	in	r24, 0x39	; 57
+ 22c:	8d 7f       	andi	r24, 0xFD	; 253
+ 22e:	89 bf       	out	0x39, r24	; 57
+
+	pulse_active = 0;
+ 230:	10 92 69 00 	sts	0x0069, r1	; 0x800069 <pulse_active>
+	state = State_idle;
+ 234:	84 e0       	ldi	r24, 0x04	; 4
+ 236:	80 93 6a 00 	sts	0x006A, r24	; 0x80006a <state>
+}
+ 23a:	8f 91       	pop	r24
+ 23c:	0f 90       	pop	r0
+ 23e:	0f be       	out	0x3f, r0	; 63
+ 240:	0f 90       	pop	r0
+ 242:	1f 90       	pop	r1
+ 244:	18 95       	reti
+
+00000246 <Pins_Init>:
+
+void Pins_Init(void)
+{
+	DDRD |= (1 << PD4);										//The safety output is set 
+ 246:	81 b3       	in	r24, 0x11	; 17
+ 248:	80 61       	ori	r24, 0x10	; 16
+ 24a:	81 bb       	out	0x11, r24	; 17
+	DDRB |= (1 << PB0) | (1 << PB1) | (1 << PB2);			//The LEDs are sat as outputs 
+ 24c:	87 b3       	in	r24, 0x17	; 23
+ 24e:	87 60       	ori	r24, 0x07	; 7
+ 250:	87 bb       	out	0x17, r24	; 23
+	DDRC &= ~(1 << PC0);									//Safety switch sat as input
+ 252:	84 b3       	in	r24, 0x14	; 20
+ 254:	8e 7f       	andi	r24, 0xFE	; 254
+ 256:	84 bb       	out	0x14, r24	; 20
+	DDRD &= ~((1 << PD2) | (1 << PD6));						//Trigger buttons as inputs 
+ 258:	81 b3       	in	r24, 0x11	; 17
+ 25a:	8b 7b       	andi	r24, 0xBB	; 187
+ 25c:	81 bb       	out	0x11, r24	; 17
+	PORTD |= (1 << PD2) | (1 << PD6);						//Enable pull ups 
+ 25e:	82 b3       	in	r24, 0x12	; 18
+ 260:	84 64       	ori	r24, 0x44	; 68
+ 262:	82 bb       	out	0x12, r24	; 18
+	DDRD |= (1 << PD3);										// set trigger output
+ 264:	81 b3       	in	r24, 0x11	; 17
+ 266:	88 60       	ori	r24, 0x08	; 8
+ 268:	81 bb       	out	0x11, r24	; 17
+ 26a:	08 95       	ret
+
+0000026c <main>:
+
+
+
+int main(void)
+{
+	USART_Init(MYUBRR);
+ 26c:	87 e6       	ldi	r24, 0x67	; 103
+ 26e:	90 e0       	ldi	r25, 0x00	; 0
+ 270:	0e 94 01 01 	call	0x202	; 0x202 <USART_Init>
+	pwm_Init();
+ 274:	0e 94 4f 00 	call	0x9e	; 0x9e <pwm_Init>
+	ADC_Init();
+ 278:	0e 94 3e 00 	call	0x7c	; 0x7c <ADC_Init>
+	Pins_Init();
+ 27c:	0e 94 23 01 	call	0x246	; 0x246 <Pins_Init>
+	sei();
+ 280:	78 94       	sei
+	uint16_t shunt1 = 0;				//The voltage on the first coil
+	
+	
+    while (1) 
+    {
+		Bank1 = ADC_Read(0);
+ 282:	80 e0       	ldi	r24, 0x00	; 0
+ 284:	0e 94 42 00 	call	0x84	; 0x84 <ADC_Read>
+ 288:	ec 01       	movw	r28, r24
+		shunt1 = ADC_Read(3);
+ 28a:	83 e0       	ldi	r24, 0x03	; 3
+ 28c:	0e 94 42 00 	call	0x84	; 0x84 <ADC_Read>
+		
+		switch(state)
+ 290:	80 91 6a 00 	lds	r24, 0x006A	; 0x80006a <state>
+ 294:	82 30       	cpi	r24, 0x02	; 2
+ 296:	99 f1       	breq	.+102    	; 0x2fe <main+0x92>
+ 298:	28 f4       	brcc	.+10     	; 0x2a4 <main+0x38>
+ 29a:	88 23       	and	r24, r24
+ 29c:	49 f0       	breq	.+18     	; 0x2b0 <main+0x44>
+ 29e:	81 30       	cpi	r24, 0x01	; 1
+ 2a0:	09 f1       	breq	.+66     	; 0x2e4 <main+0x78>
+ 2a2:	ef cf       	rjmp	.-34     	; 0x282 <main+0x16>
+ 2a4:	83 30       	cpi	r24, 0x03	; 3
+ 2a6:	09 f4       	brne	.+2      	; 0x2aa <main+0x3e>
+ 2a8:	42 c0       	rjmp	.+132    	; 0x32e <main+0xc2>
+ 2aa:	84 30       	cpi	r24, 0x04	; 4
+ 2ac:	69 f0       	breq	.+26     	; 0x2c8 <main+0x5c>
+ 2ae:	e9 cf       	rjmp	.-46     	; 0x282 <main+0x16>
+		{
+			case State_Safety:
+				PORTD |= (1 << PD4);						//set the capacitor bank to discharge for safety 
+ 2b0:	82 b3       	in	r24, 0x12	; 18
+ 2b2:	80 61       	ori	r24, 0x10	; 16
+ 2b4:	82 bb       	out	0x12, r24	; 18
+				PORTB |= (1 << PB0);						//Safety LED is lit
+ 2b6:	88 b3       	in	r24, 0x18	; 24
+ 2b8:	81 60       	ori	r24, 0x01	; 1
+ 2ba:	88 bb       	out	0x18, r24	; 24
+				if (PINC & (1 << PC0))
+ 2bc:	98 9b       	sbis	0x13, 0	; 19
+ 2be:	e1 cf       	rjmp	.-62     	; 0x282 <main+0x16>
+				{
+					state = State_idle;
+ 2c0:	84 e0       	ldi	r24, 0x04	; 4
+ 2c2:	80 93 6a 00 	sts	0x006A, r24	; 0x80006a <state>
+ 2c6:	dd cf       	rjmp	.-70     	; 0x282 <main+0x16>
+				}
+				break;
+			case State_idle:
+				PORTD &= ~(1 << PD4);						//Stop the capacitor from discharging
+ 2c8:	82 b3       	in	r24, 0x12	; 18
+ 2ca:	8f 7e       	andi	r24, 0xEF	; 239
+ 2cc:	82 bb       	out	0x12, r24	; 18
+				PORTB &= ~(1 << PB0);						//Turn off the safety LED
+ 2ce:	88 b3       	in	r24, 0x18	; 24
+ 2d0:	8e 7f       	andi	r24, 0xFE	; 254
+ 2d2:	88 bb       	out	0x18, r24	; 24
+				if (!(PIND & (1 << PD2)) && !(PIND & (1 << PD6)))	//if both buttons are pressed start charging
+ 2d4:	82 99       	sbic	0x10, 2	; 16
+ 2d6:	d5 cf       	rjmp	.-86     	; 0x282 <main+0x16>
+ 2d8:	86 99       	sbic	0x10, 6	; 16
+ 2da:	d3 cf       	rjmp	.-90     	; 0x282 <main+0x16>
+				{
+					state = State_Charging;
+ 2dc:	81 e0       	ldi	r24, 0x01	; 1
+ 2de:	80 93 6a 00 	sts	0x006A, r24	; 0x80006a <state>
+ 2e2:	cf cf       	rjmp	.-98     	; 0x282 <main+0x16>
+				}
+				break;
+			case State_Charging:
+				PORTB |= (1 << PB1);						//Charging LED lit
+ 2e4:	88 b3       	in	r24, 0x18	; 24
+ 2e6:	82 60       	ori	r24, 0x02	; 2
+ 2e8:	88 bb       	out	0x18, r24	; 24
+				pwm_set_speed(50);							//Start charging.
+ 2ea:	82 e3       	ldi	r24, 0x32	; 50
+ 2ec:	0e 94 5d 00 	call	0xba	; 0xba <pwm_set_speed>
+				if (Bank1 >= 1015)							//if the capacitors are charged fully
+ 2f0:	c7 3f       	cpi	r28, 0xF7	; 247
+ 2f2:	d3 40       	sbci	r29, 0x03	; 3
+ 2f4:	30 f2       	brcs	.-116    	; 0x282 <main+0x16>
+				{
+					state = State_Ready;
+ 2f6:	82 e0       	ldi	r24, 0x02	; 2
+ 2f8:	80 93 6a 00 	sts	0x006A, r24	; 0x80006a <state>
+ 2fc:	c2 cf       	rjmp	.-124    	; 0x282 <main+0x16>
+				}
+				break;
+			case State_Ready:
+				PORTB &= ~(1 << PB1);
+ 2fe:	88 b3       	in	r24, 0x18	; 24
+ 300:	8d 7f       	andi	r24, 0xFD	; 253
+ 302:	88 bb       	out	0x18, r24	; 24
+				PORTB |= (1 << PB2);						//change LEDs to signal that we are ready to fire
+ 304:	88 b3       	in	r24, 0x18	; 24
+ 306:	84 60       	ori	r24, 0x04	; 4
+ 308:	88 bb       	out	0x18, r24	; 24
+				if (Bank1 < 1015)
+ 30a:	c7 3f       	cpi	r28, 0xF7	; 247
+ 30c:	d3 40       	sbci	r29, 0x03	; 3
+ 30e:	20 f4       	brcc	.+8      	; 0x318 <main+0xac>
+				{
+					pwm_set_speed(50);
+ 310:	82 e3       	ldi	r24, 0x32	; 50
+ 312:	0e 94 5d 00 	call	0xba	; 0xba <pwm_set_speed>
+ 316:	03 c0       	rjmp	.+6      	; 0x31e <main+0xb2>
+				}else
+				{
+					pwm_set_speed(0);	
+ 318:	80 e0       	ldi	r24, 0x00	; 0
+ 31a:	0e 94 5d 00 	call	0xba	; 0xba <pwm_set_speed>
+				}
+				if (!(PIND & (1 << PD2)) && !(PIND & (1 << PD6)))	//if both buttons are pressed start firing
+ 31e:	82 99       	sbic	0x10, 2	; 16
+ 320:	b0 cf       	rjmp	.-160    	; 0x282 <main+0x16>
+ 322:	86 99       	sbic	0x10, 6	; 16
+ 324:	ae cf       	rjmp	.-164    	; 0x282 <main+0x16>
+				{
+					state = State_Fire;
+ 326:	83 e0       	ldi	r24, 0x03	; 3
+ 328:	80 93 6a 00 	sts	0x006A, r24	; 0x80006a <state>
+ 32c:	aa cf       	rjmp	.-172    	; 0x282 <main+0x16>
+				}
+				break;
+			case State_Fire:
+				PORTB &= ~(1 << PB2);
+ 32e:	88 b3       	in	r24, 0x18	; 24
+ 330:	8b 7f       	andi	r24, 0xFB	; 251
+ 332:	88 bb       	out	0x18, r24	; 24
+				
+				if (!pulse_active)
+ 334:	80 91 69 00 	lds	r24, 0x0069	; 0x800069 <pulse_active>
+ 338:	81 11       	cpse	r24, r1
+ 33a:	a3 cf       	rjmp	.-186    	; 0x282 <main+0x16>
+				{
+					pulse_active = 1;
+ 33c:	81 e0       	ldi	r24, 0x01	; 1
+ 33e:	80 93 69 00 	sts	0x0069, r24	; 0x800069 <pulse_active>
+
+					PORTD |= (1 << PD3);    // Output HIGH
+ 342:	82 b3       	in	r24, 0x12	; 18
+ 344:	88 60       	ori	r24, 0x08	; 8
+ 346:	82 bb       	out	0x12, r24	; 18
+
+					TCNT0 = 0;
+ 348:	12 be       	out	0x32, r1	; 50
+					OCR0  = 124;            // 125 counts = 2 ms
+ 34a:	8c e7       	ldi	r24, 0x7C	; 124
+ 34c:	8c bf       	out	0x3c, r24	; 60
+					TIFR |= (1 << OCF0);    // Clear flag
+ 34e:	88 b7       	in	r24, 0x38	; 56
+ 350:	82 60       	ori	r24, 0x02	; 2
+ 352:	88 bf       	out	0x38, r24	; 56
+
+					TIMSK |= (1 << OCIE0);  // Enable compare interrupt
+ 354:	89 b7       	in	r24, 0x39	; 57
+ 356:	82 60       	ori	r24, 0x02	; 2
+ 358:	89 bf       	out	0x39, r24	; 57
+
+					TCCR0 = (1 << WGM01) | (1 << CS02);    // CTC mode and a prescaler of 256
+ 35a:	8c e0       	ldi	r24, 0x0C	; 12
+ 35c:	83 bf       	out	0x33, r24	; 51
+ 35e:	91 cf       	rjmp	.-222    	; 0x282 <main+0x16>
+
+00000360 <_exit>:
+ 360:	f8 94       	cli
+
+00000362 <__stop_program>:
+ 362:	ff cf       	rjmp	.-2      	; 0x362 <__stop_program>

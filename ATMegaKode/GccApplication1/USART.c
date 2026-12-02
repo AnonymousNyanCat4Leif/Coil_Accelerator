@@ -6,7 +6,8 @@
  */ 
 
 
-#include "usart.h"
+#include "USART.h"
+#include <stdint.h>
 
 #define TX_BUFFER_SIZE 256
 
