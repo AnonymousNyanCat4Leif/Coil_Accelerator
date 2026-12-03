@@ -5,8 +5,8 @@
  * Author : Micha
  */ 
 
-#define F_CPU 16000000UL
-#define BAUD 115200
+#define F_CPU 8000000UL
+#define BAUD 57600
 #define MYUBRR (F_CPU/8/BAUD - 1)
 
 #include <avr/io.h>
@@ -125,7 +125,7 @@ int main(void)
 		USART_SendU16(Bank1);
 		USART_SendU16(shunt1);
 		uint16_t speed = speed_get_velocity();
-		USART_SendU16(Bank1);
+		USART_SendU16(speed);
 				
     }
 }
