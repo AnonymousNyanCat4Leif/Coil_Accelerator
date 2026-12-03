@@ -6,8 +6,8 @@
  */ 
 
 #define F_CPU 16000000UL
-#define BAUD 9600
-#define MYUBRR (F_CPU/16/BAUD - 1)
+#define BAUD 115200
+#define MYUBRR (F_CPU/8/BAUD - 1)
 
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -121,6 +121,11 @@ int main(void)
 				break;
 				
 		}
+		
+		USART_SendU16(Bank1);
+		USART_SendU16(shunt1);
+		uint16_t speed = speed_get_velocity();
+		USART_SendU16(Bank1);
 				
     }
 }

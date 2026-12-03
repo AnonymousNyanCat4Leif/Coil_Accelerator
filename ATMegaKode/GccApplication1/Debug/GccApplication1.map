@@ -24,15 +24,14 @@ d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/
                               speed.o (__mulsf3)
 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
                               d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3.o) (__mulsf3x)
+d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+                              USART.o (__divmodhi4)
 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
                               D:/Programs2/Atmel/MicrochipST/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32a/avr5/crtatmega32a.o (exit)
 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_clear_bss.o)
                               speed.o (__do_clear_bss)
-
-Allocating common symbols
-Common symbol       size              file
-
-tx_buffer           0x100             USART.o
+d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+                              d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o) (__udivmodhi4)
 
 Discarded input sections
 
@@ -51,15 +50,9 @@ Discarded input sections
                 0x00000000       0x24 speed.o
  .text.speed_is_ready
                 0x00000000        0x6 speed.o
- .text.speed_get_velocity
-                0x00000000       0x32 speed.o
  .text          0x00000000        0x0 USART.o
  .data          0x00000000        0x0 USART.o
  .bss           0x00000000        0x0 USART.o
- .text.USART_Print
-                0x00000000       0x46 USART.o
- .text.USART_Receive
-                0x00000000       0x10 USART.o
  .text          0x00000000        0x0 main.o
  .data          0x00000000        0x0 main.o
  .bss           0x00000000        0x0 main.o
@@ -67,63 +60,53 @@ Discarded input sections
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
- .text.avr-libc.fplib
-                0x00000000        0x8 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
- .text.avr-libc.fplib
-                0x00000000       0xdc d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
- .text.avr-libc.fplib
-                0x00000000       0x7a d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
- .text.avr-libc.fplib
-                0x00000000        0xc d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_nan.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_nan.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_nan.o)
- .text.avr-libc.fplib
-                0x00000000        0x6 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_nan.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscA.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscA.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscA.o)
- .text.avr-libc.fplib
-                0x00000000        0xe d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscA.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscB.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscB.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscB.o)
- .text.avr-libc.fplib
-                0x00000000        0xe d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscB.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_round.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_round.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_round.o)
- .text.avr-libc.fplib
-                0x00000000       0x22 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_round.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_split3.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_split3.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_split3.o)
- .text.avr-libc.fplib
-                0x00000000       0x44 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_split3.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
- .text.avr-libc.fplib
-                0x00000000        0xe d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
- .text.avr-libc.fplib
-                0x00000000        0x8 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
- .text.avr-libc.fplib
-                0x00000000       0xd2 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
+ .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+ .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+ .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+ .text.libgcc.mul
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+ .text.libgcc   0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+ .text.libgcc.prologue
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+ .text.libgcc.builtins
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+ .text.libgcc.fmul
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+ .text.libgcc.fixed
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
  .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
  .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
  .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
@@ -156,6 +139,20 @@ Discarded input sections
                 0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_clear_bss.o)
  .text.libgcc.fixed
                 0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_clear_bss.o)
+ .text          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+ .data          0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+ .bss           0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+ .text.libgcc.mul
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+ .text.libgcc   0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+ .text.libgcc.prologue
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+ .text.libgcc.builtins
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+ .text.libgcc.fmul
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+ .text.libgcc.fixed
+                0x00000000        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
 
 Memory Configuration
 
@@ -286,7 +283,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000      0x364
+.text           0x00000000      0x77e
  *(.vectors)
  .vectors       0x00000000       0x54 D:/Programs2/Atmel/MicrochipST/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32a/avr5/crtatmega32a.o
                 0x00000000                __vector_default
@@ -382,25 +379,82 @@ END GROUP
  .text.__vector_2
                 0x00000130       0x74 speed.o
                 0x00000130                __vector_2
+ .text.speed_get_velocity
+                0x000001a4       0x32 speed.o
+                0x000001a4                speed_get_velocity
  .text.__vector_14
-                0x000001a4       0x5e USART.o
-                0x000001a4                __vector_14
+                0x000001d6       0x5e USART.o
+                0x000001d6                __vector_14
  .text.USART_Init
-                0x00000202       0x14 USART.o
-                0x00000202                USART_Init
+                0x00000234       0x1a USART.o
+                0x00000234                USART_Init
+ .text.USART_Print
+                0x0000024e       0x72 USART.o
+                0x0000024e                USART_Print
+ .text.USART_SendU16
+                0x000002c0       0x2a USART.o
+                0x000002c0                USART_SendU16
  .text.__vector_10
-                0x00000216       0x30 main.o
-                0x00000216                __vector_10
+                0x000002ea       0x30 main.o
+                0x000002ea                __vector_10
  .text.Pins_Init
-                0x00000246       0x26 main.o
-                0x00000246                Pins_Init
- .text.main     0x0000026c       0xf4 main.o
-                0x0000026c                main
-                0x00000360                . = ALIGN (0x2)
+                0x0000031a       0x26 main.o
+                0x0000031a                Pins_Init
+ .text.main     0x00000340      0x110 main.o
+                0x00000340                main
+ .text.avr-libc.fplib
+                0x00000450        0x8 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3.o)
+                0x00000450                __divsf3
+ .text.avr-libc.fplib
+                0x00000458       0xdc d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(divsf3x.o)
+                0x00000478                __divsf3x
+                0x0000047e                __divsf3_pse
+ .text.avr-libc.fplib
+                0x00000534       0x7a d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(floatsisf.o)
+                0x00000534                __floatunsisf
+                0x00000538                __floatsisf
+ .text.avr-libc.fplib
+                0x000005ae        0xc d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_inf.o)
+                0x000005ae                __fp_inf
+ .text.avr-libc.fplib
+                0x000005ba        0x6 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_nan.o)
+                0x000005ba                __fp_nan
+ .text.avr-libc.fplib
+                0x000005c0        0xe d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscA.o)
+                0x000005c0                __fp_pscA
+ .text.avr-libc.fplib
+                0x000005ce        0xe d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_pscB.o)
+                0x000005ce                __fp_pscB
+ .text.avr-libc.fplib
+                0x000005dc       0x22 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_round.o)
+                0x000005dc                __fp_round
+ .text.avr-libc.fplib
+                0x000005fe       0x44 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_split3.o)
+                0x000005fe                __fp_split3
+                0x0000060e                __fp_splitA
+ .text.avr-libc.fplib
+                0x00000642        0xe d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(fp_zero.o)
+                0x00000642                __fp_zero
+                0x00000644                __fp_szero
+ .text.avr-libc.fplib
+                0x00000650        0x8 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3.o)
+                0x00000650                __mulsf3
+ .text.avr-libc.fplib
+                0x00000658       0xd2 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/../../../../avr/lib/avr5\libm.a(mulsf3x.o)
+                0x00000676                __mulsf3x
+                0x0000067c                __mulsf3_pse
+ .text.libgcc.div
+                0x0000072a       0x28 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_divmodhi4.o)
+                0x0000072a                _div
+                0x0000072a                __divmodhi4
+ .text.libgcc.div
+                0x00000752       0x28 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_udivmodhi4.o)
+                0x00000752                __udivmodhi4
+                0x0000077a                . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x00000360        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
-                0x00000360                _exit
-                0x00000360                exit
+ .fini9         0x0000077a        0x0 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
+                0x0000077a                _exit
+                0x0000077a                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
@@ -419,11 +473,11 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x00000360        0x4 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
+ .fini0         0x0000077a        0x4 d:/programs2/atmel/microchipst/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
  *(.fini0)
-                0x00000364                _etext = .
+                0x0000077e                _etext = .
 
-.data           0x00800060        0x0 load address 0x00000364
+.data           0x00800060        0x0 load address 0x0000077e
                 [!provide]                PROVIDE (__data_start, .)
  *(.data)
  *(.data*)
@@ -435,7 +489,7 @@ END GROUP
                 0x00800060                _edata = .
                 [!provide]                PROVIDE (__data_end, .)
 
-.bss            0x00800060      0x10b
+.bss            0x00800060       0x4b
                 0x00800060                PROVIDE (__bss_start, .)
  *(.bss)
  *(.bss*)
@@ -449,26 +503,24 @@ END GROUP
                 0x00800065        0x2 speed.o
                 0x00800065                overflow_count
  .bss.tx_read   0x00800067        0x1 USART.o
-                0x00800067                tx_read
  .bss.tx_write  0x00800068        0x1 USART.o
-                0x00800068                tx_write
+ .bss.tx_buffer
+                0x00800069       0x40 USART.o
  .bss.pulse_active
-                0x00800069        0x1 main.o
-                0x00800069                pulse_active
- .bss.state     0x0080006a        0x1 main.o
-                0x0080006a                state
+                0x008000a9        0x1 main.o
+                0x008000a9                pulse_active
+ .bss.state     0x008000aa        0x1 main.o
+                0x008000aa                state
  *(COMMON)
- COMMON         0x0080006b      0x100 USART.o
-                0x0080006b                tx_buffer
-                0x0080016b                PROVIDE (__bss_end, .)
-                0x00000364                __data_load_start = LOADADDR (.data)
-                0x00000364                __data_load_end = (__data_load_start + SIZEOF (.data))
+                0x008000ab                PROVIDE (__bss_end, .)
+                0x0000077e                __data_load_start = LOADADDR (.data)
+                0x0000077e                __data_load_end = (__data_load_start + SIZEOF (.data))
 
-.noinit         0x0080016b        0x0
+.noinit         0x008000ab        0x0
                 [!provide]                PROVIDE (__noinit_start, .)
  *(.noinit*)
                 [!provide]                PROVIDE (__noinit_end, .)
-                0x0080016b                _end = .
+                0x008000ab                _end = .
                 [!provide]                PROVIDE (__heap_start, .)
 
 .eeprom         0x00810000        0x0
@@ -553,42 +605,42 @@ END GROUP
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000      0xb6e
+.debug_info     0x00000000      0xc8e
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000      0x4e6 D:/Programs2/Atmel/MicrochipST/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32a/avr5/crtatmega32a.o
  .debug_info    0x000004e6       0xb8 ADC.o
  .debug_info    0x0000059e       0xa7 PWM.o
  .debug_info    0x00000645      0x16f speed.o
- .debug_info    0x000007b4      0x16a USART.o
- .debug_info    0x0000091e      0x250 main.o
+ .debug_info    0x000007b4      0x200 USART.o
+ .debug_info    0x000009b4      0x2da main.o
 
-.debug_abbrev   0x00000000      0x863
+.debug_abbrev   0x00000000      0x8a3
  *(.debug_abbrev)
  .debug_abbrev  0x00000000      0x4a3 D:/Programs2/Atmel/MicrochipST/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32a/avr5/crtatmega32a.o
  .debug_abbrev  0x000004a3       0x7a ADC.o
  .debug_abbrev  0x0000051d       0x78 PWM.o
  .debug_abbrev  0x00000595       0xc6 speed.o
- .debug_abbrev  0x0000065b       0xf3 USART.o
- .debug_abbrev  0x0000074e      0x115 main.o
+ .debug_abbrev  0x0000065b      0x128 USART.o
+ .debug_abbrev  0x00000783      0x120 main.o
 
-.debug_line     0x00000000      0x7a7
+.debug_line     0x00000000      0x7fb
  *(.debug_line .debug_line.* .debug_line_end)
  .debug_line    0x00000000      0x116 D:/Programs2/Atmel/MicrochipST/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32a/avr5/crtatmega32a.o
  .debug_line    0x00000116       0xd3 ADC.o
  .debug_line    0x000001e9       0xc9 PWM.o
  .debug_line    0x000002b2      0x1a3 speed.o
- .debug_line    0x00000455      0x145 USART.o
- .debug_line    0x0000059a      0x20d main.o
+ .debug_line    0x00000455      0x170 USART.o
+ .debug_line    0x000005c5      0x236 main.o
 
-.debug_frame    0x00000000      0x1f0
+.debug_frame    0x00000000      0x210
  *(.debug_frame)
  .debug_frame   0x00000000       0x34 ADC.o
  .debug_frame   0x00000034       0x34 PWM.o
  .debug_frame   0x00000068       0xc0 speed.o
- .debug_frame   0x00000128       0x74 USART.o
- .debug_frame   0x0000019c       0x54 main.o
+ .debug_frame   0x00000128       0x94 USART.o
+ .debug_frame   0x000001bc       0x54 main.o
 
-.debug_str      0x00000000      0x4df
+.debug_str      0x00000000      0x4f5
  *(.debug_str)
  .debug_str     0x00000000      0x196 D:/Programs2/Atmel/MicrochipST/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega32a/avr5/crtatmega32a.o
  .debug_str     0x00000196      0x16f ADC.o
@@ -597,17 +649,17 @@ END GROUP
                                 0x19c (size before relaxing)
  .debug_str     0x0000032c       0x9e speed.o
                                 0x21c (size before relaxing)
- .debug_str     0x000003ca       0x71 USART.o
-                                0x1eb (size before relaxing)
- .debug_str     0x0000043b       0xa4 main.o
-                                0x25b (size before relaxing)
+ .debug_str     0x000003ca       0x87 USART.o
+                                0x20a (size before relaxing)
+ .debug_str     0x00000451       0xa4 main.o
+                                0x282 (size before relaxing)
 
-.debug_loc      0x00000000      0x256
+.debug_loc      0x00000000      0x38e
  *(.debug_loc)
  .debug_loc     0x00000000       0x21 ADC.o
  .debug_loc     0x00000021      0x120 speed.o
- .debug_loc     0x00000141       0xb1 USART.o
- .debug_loc     0x000001f2       0x64 main.o
+ .debug_loc     0x00000141      0x1d1 USART.o
+ .debug_loc     0x00000312       0x7c main.o
 
 .debug_macinfo
  *(.debug_macinfo)

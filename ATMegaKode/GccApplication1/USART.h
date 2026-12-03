@@ -13,7 +13,9 @@
 #include <avr/io.h>
 
 void USART_Init(unsigned int ubrr_value);
-void USART_Print(const char *str);
+uint8_t USART_Print(const uint8_t *data, uint8_t len);
+uint8_t USART_SendU16(uint16_t value);
+
 int USART_Receive(void);
 
 #endif /* USART_H_ */

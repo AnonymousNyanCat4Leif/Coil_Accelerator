@@ -9,11 +9,12 @@
 #include "USART.h"
 #include <stdint.h>
 
-#define TX_BUFFER_SIZE 256
+#define TX_BUFFER_SIZE 64
+#define FRAME_HEADER 0xAA
 
-char tx_buffer[TX_BUFFER_SIZE];
-volatile uint8_t tx_write = 0;
-volatile uint8_t tx_read = 0;
+static volatile uint8_t tx_buffer[TX_BUFFER_SIZE];
+static uint8_t tx_write = 0;
+static uint8_t tx_read = 0;
 
 ISR(USART_UDRE_vect)
 {
@@ -37,29 +38,35 @@ void USART_Init( unsigned int baud )
 	UBRRH = (unsigned char)(baud>>8);
 	UBRRL = (unsigned char)baud;
 	/* Enable transmitter */
-	UCSRB = (1<<RXEN) | (1<<TXEN);
+	UCSRB = (1<<TXEN);
 	/* Set frame format: 8data, 1stop bit (|(1<<USBS) for 2stop bit)*/
 	UCSRC = (1<<URSEL)|(3<<UCSZ0);
+	UCSRA |= (1 << U2X);					// Enable double speed mode for higher baud rate
 }
 
-void USART_Print(const char *str)
+uint8_t USART_Print(const uint8_t *data, uint8_t len)
 {
-	while (*str)
+	uint8_t free = (tx_read - tx_write - 1) % (TX_BUFFER_SIZE-1);
+	uint8_t head = tx_write;
+	
+	if (len > free)
+		return 0;
+	
+	for (uint8_t i = 0; i < len; i++)
 	{
-		uint8_t next_head = (tx_write + 1) % TX_BUFFER_SIZE;
-		if (next_head != tx_read)  // only write if space available
-		{
-			tx_buffer[tx_write] = *str++;
-			tx_write = next_head;
-		}
+		uint8_t next_head = (head + 1) % TX_BUFFER_SIZE;
+		
+		tx_buffer[head] = data[i];
+		head = next_head;
+		
 	}
+	tx_write = head;
 	UCSRB |= (1 << UDRIE); // enable UDRE interrupt to start sending
+	return 1;
 }
 
-int USART_Receive( void )
+uint8_t USART_SendU16(uint16_t value)
 {
-	if (UCSRA &(1<<RXC)){
-		return UDR;
-	}
-	return -1;
+	uint8_t frame[3] = { FRAME_HEADER, (uint8_t)(value >> 8), (uint8_t)value };
+	return USART_Print(frame, 3);
 }
