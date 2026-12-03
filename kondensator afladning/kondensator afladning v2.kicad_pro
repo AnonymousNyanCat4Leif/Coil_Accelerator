@@ -544,6 +544,10 @@
       {
         "netclass": "HV",
         "pattern": "Net-(Q1-D)"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "*GND*"
       }
     ]
   },
