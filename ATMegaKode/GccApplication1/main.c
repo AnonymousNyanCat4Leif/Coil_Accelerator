@@ -122,7 +122,7 @@ int main(void)
 				
 		}
 		vbank = bank_voltage_dV(Bank1);
-		USART_SendU16(Bank1);
+		USART_SendU16(vbank);
 		USART_SendU16(shunt1);
 		uint16_t speed = speed_get_velocity();
 		USART_SendU16(speed);
