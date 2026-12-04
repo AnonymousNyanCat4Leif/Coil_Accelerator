@@ -7,6 +7,10 @@
 
 #include "adc.h"
 
+#define VREF_MV 5000UL				// reference voltage in mV
+#define R_TOP 470UL
+#define R_BOT 18UL
+
 void ADC_Init(void)
 {
 	ADMUX = 0;		// AVCC reference
@@ -20,4 +24,11 @@ uint16_t ADC_Read(uint8_t channel)
 	ADCSRA |= (1 << ADSC);						// Start conversion
 	while (ADCSRA & (1 << ADSC));
 	return ADCW;								// Return 10-bit result
+}
+
+uint16_t bank_voltage_dV(uint16_t adc)
+{
+	uint32_t num = (uint32_t)adc * (VREF_MV / 100UL) * (R_TOP + R_BOT);
+	uint32_t den = 1023UL * R_BOT;
+	return (uint16_t)((num + den / 2) / den);
 }

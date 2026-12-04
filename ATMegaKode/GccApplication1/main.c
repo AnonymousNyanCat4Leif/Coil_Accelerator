@@ -41,8 +41,6 @@ volatile uint8_t pulse_active = 0;
 
 void Pins_Init(void);
 
-
-
 int main(void)
 {
 	USART_Init(MYUBRR);
@@ -51,8 +49,10 @@ int main(void)
 	Pins_Init();
 	sei();
 	
-	uint16_t Bank1 = 0;					//The voltage on the first capacitor bank
-	uint16_t shunt1 = 0;				//The voltage on the first coil
+	uint16_t Bank1 = 0;					//The measurement on the first capacitor bank
+	uint16_t shunt1 = 0;				//The measurement on the first coil
+	uint16_t vbank = 0;					//The voltage on the first capacitor bank
+
 	
 	
     while (1) 
@@ -121,7 +121,7 @@ int main(void)
 				break;
 				
 		}
-		
+		vbank = bank_voltage_dV(Bank1);
 		USART_SendU16(Bank1);
 		USART_SendU16(shunt1);
 		uint16_t speed = speed_get_velocity();

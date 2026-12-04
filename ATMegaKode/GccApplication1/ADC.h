@@ -13,5 +13,6 @@
 
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
+uint16_t bank_voltage_dV(uint16_t adc);
 
 #endif /* ADC_H_ */
