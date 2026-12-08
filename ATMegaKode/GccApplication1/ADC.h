@@ -10,9 +10,15 @@
 #define ADC_H_
 
 #include <avr/io.h>
+#include <avr/interrupt.h>
+#include <stdint.h>
 
-void ADC_Init(void);
-uint16_t ADC_Read(uint8_t channel);
-uint16_t bank_voltage_dV(uint16_t adc);
+// Index into the channel list in ADC.c (not the ADC pin number)
+#define ADC_BANK1   0      // ADC0
+#define ADC_SHUNT1  1      // ADC3
+
+void     ADC_Init(void);
+uint16_t ADC_Get(uint8_t index);   // latest 10-bit result
+
 
 #endif /* ADC_H_ */

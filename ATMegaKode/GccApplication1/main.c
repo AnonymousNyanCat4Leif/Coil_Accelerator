@@ -57,8 +57,8 @@ int main(void)
 	
     while (1) 
     {
-		Bank1 = ADC_Read(0);
-		shunt1 = ADC_Read(3);
+		Bank1 = ADC_Get(0);
+		shunt1 = ADC_Get(1);
 		
 		switch(state)
 		{
