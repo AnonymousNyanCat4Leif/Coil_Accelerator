@@ -12,7 +12,7 @@
 #define R_BOT 18UL
 #define ADC_NUM_CH 2
 
-static const uint8_t adc_channel[ADC_NUM_CH] = { 0, 3 };   // ADC pins to scan
+static const uint8_t adc_channel[ADC_NUM_CH] = { 1, 4 };   // ADC pins to scan
 static volatile uint16_t adc_value[ADC_NUM_CH];
 static volatile uint8_t  adc_index = 0;
 
@@ -24,13 +24,13 @@ ISR(ADC_vect)
 	if (adc_index >= ADC_NUM_CH)
 	adc_index = 0;
 
-	ADMUX = (ADMUX & 0xF0) | adc_channel[adc_index];   // select next channel
+	ADMUX = (ADMUX & 0xE0) | adc_channel[adc_index];   // select next channel
 	ADCSRA |= (1 << ADSC);                              // start next conversion
 }
 
 void ADC_Init(void)
 {
-	ADMUX  = adc_channel[0];                    // same reference setting as before
+	ADMUX  = (1 << REFS0) | adc_channel[0];
 	ADCSRA = (1 << ADEN)  |                     // enable ADC
 	(1 << ADIE)  |                     // enable ADC interrupt
 	(1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);   // prescaler 128

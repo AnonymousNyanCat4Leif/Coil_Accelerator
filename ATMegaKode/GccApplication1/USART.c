@@ -10,7 +10,6 @@
 #include <stdint.h>
 
 #define TX_BUFFER_SIZE 64
-#define FRAME_HEADER 0xAA
 
 static volatile uint8_t tx_buffer[TX_BUFFER_SIZE];
 static uint8_t tx_write = 0;
@@ -65,8 +64,9 @@ uint8_t USART_Print(const uint8_t *data, uint8_t len)
 	return 1;
 }
 
-uint8_t USART_SendU16(uint16_t value)
+uint8_t USART_SendU16(uint8_t header, uint16_t value)
 {
-	uint8_t frame[3] = { FRAME_HEADER, (uint8_t)(value >> 8), (uint8_t)value };
-	return USART_Print(frame, 3);
+	uint8_t hi = value >> 8, lo = (uint8_t)value;
+	uint8_t frame[4] = { header, hi, lo, (uint8_t)(header ^ hi ^ lo) };
+	return USART_Print(frame, 4);
 }
