@@ -108,7 +108,7 @@ int main(void)
 				{
 					pulse_active = 1;
 
-					PORTD |= (1 << PD3);    // Output HIGH
+					PORTD |= (1 << PD5);    // Output HIGH
 
 					TCNT0 = 0;
 					OCR0  = 124;            // 125 counts = 2 ms
@@ -136,7 +136,7 @@ int main(void)
 
 ISR(TIMER0_COMP_vect)
 {
-	PORTD &= ~(1 << PD3);   // Output LOW
+	PORTD &= ~(1 << PD5);   // Output LOW
 
 	TCCR0 = 0;              // Stop timer
 	TIMSK &= ~(1 << OCIE0);
@@ -152,6 +152,6 @@ void Pins_Init(void)
 	DDRC &= ~(1 << PC0);									//Safety switch sat as input
 	DDRD &= ~((1 << PD2) | (1 << PD6));						//Trigger buttons as inputs 
 	PORTD |= (1 << PD2) | (1 << PD6);						//Enable pull ups 
-	DDRD |= (1 << PD3);										// set trigger output
+	DDRD |= (1 << PD5);										// set trigger output
 }
 

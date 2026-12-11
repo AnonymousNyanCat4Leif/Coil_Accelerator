@@ -686,9 +686,9 @@ ISR(TIMER0_COMP_vect)
  3a8:	0f 92       	push	r0
  3aa:	11 24       	eor	r1, r1
  3ac:	8f 93       	push	r24
-	PORTD &= ~(1 << PD3);   // Output LOW
+	PORTD &= ~(1 << PD5);   // Output LOW
  3ae:	82 b3       	in	r24, 0x12	; 18
- 3b0:	87 7f       	andi	r24, 0xF7	; 247
+ 3b0:	8f 7d       	andi	r24, 0xDF	; 223
  3b2:	82 bb       	out	0x12, r24	; 18
 
 	TCCR0 = 0;              // Stop timer
@@ -735,9 +735,9 @@ void Pins_Init(void)
  3ea:	82 b3       	in	r24, 0x12	; 18
  3ec:	84 64       	ori	r24, 0x44	; 68
  3ee:	82 bb       	out	0x12, r24	; 18
-	DDRD |= (1 << PD3);										// set trigger output
+	DDRD |= (1 << PD5);										// set trigger output
  3f0:	81 b3       	in	r24, 0x11	; 17
- 3f2:	88 60       	ori	r24, 0x08	; 8
+ 3f2:	80 62       	ori	r24, 0x20	; 32
  3f4:	81 bb       	out	0x11, r24	; 17
  3f6:	08 95       	ret
 
@@ -901,9 +901,9 @@ int main(void)
  4cc:	81 e0       	ldi	r24, 0x01	; 1
  4ce:	80 93 ac 00 	sts	0x00AC, r24	; 0x8000ac <pulse_active>
 
-					PORTD |= (1 << PD3);    // Output HIGH
+					PORTD |= (1 << PD5);    // Output HIGH
  4d2:	82 b3       	in	r24, 0x12	; 18
- 4d4:	88 60       	ori	r24, 0x08	; 8
+ 4d4:	80 62       	ori	r24, 0x20	; 32
  4d6:	82 bb       	out	0x12, r24	; 18
 
 					TCNT0 = 0;
