@@ -13,7 +13,7 @@
 
 void speed_init(void); //Initialiserer Timer1 and interrupts
 uint8_t speed_is_ready(void); //New measure done
-float speed_get_velocity(void); //Calculates speed
+uint32_t speed_get_velocity(void); //Calculates speed
 void speed_reset(void); //Gets ready for new measure
 
 #endif /* SPEED_H_ */

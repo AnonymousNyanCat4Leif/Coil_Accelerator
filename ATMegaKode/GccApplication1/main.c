@@ -124,8 +124,12 @@ int main(void)
 		vbank = bank_voltage_dV(Bank1);
 		USART_SendU16(HDR_BANK, vbank);
 		//USART_SendU16(shunt1);
-		//uint16_t speed = speed_get_velocity();
-		//USART_SendU16(speed);
+		if (speed_is_ready())
+		{
+			uint32_t v = speed_get_velocity();
+			USART_SendU16(HDR_SPEED, (uint16_t)v);   // mm/s, fits up to 65 m/s
+			speed_reset();
+		}
 
     }
 }
