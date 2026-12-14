@@ -33,8 +33,8 @@ void ADC_Init(void)
 	ADMUX  = (1 << REFS0) | adc_channel[0];
 	ADCSRA = (1 << ADEN)  |                     // enable ADC
 	(1 << ADIE)  |                     // enable ADC interrupt
-	(1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);   // prescaler 128
-	ADCSRA |= (1 << ADSC);                      // start the first conversion
+	(1 << ADPS2) | (1 << ADPS1);        // prescaler 64
+	ADCSRA |= (1 << ADSC);                 // start the first conversion
 }
 
 uint16_t ADC_Get(uint8_t index)

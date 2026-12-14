@@ -60,11 +60,20 @@ int main(void)
 		Bank1 = ADC_Get(0);
 		shunt1 = ADC_Get(1);
 		
+		if (!(PINC & (1 << PC0)))      // switch flipped -> always go safe
+		{
+			state = State_Safety;
+		}
+
+		
 		switch(state)
 		{
 			case State_Safety:
+				pwm_set_speed(0);							// stop charging
+				PORTA |= (1 << PD7)							// Send PWM-Stop
 				PORTD |= (1 << PD4);						//set the capacitor bank to discharge for safety 
 				PORTB |= (1 << PB0);						//Safety LED is lit
+				PORTB &= ~((1 << PB1) | (1 << PB2));		// turn off charging/ready LEDs
 				if (PINC & (1 << PC0))
 				{
 					state = State_idle;
@@ -80,7 +89,8 @@ int main(void)
 				break;
 			case State_Charging:
 				PORTB |= (1 << PB1);						//Charging LED lit
-				pwm_set_speed(50);							//Start charging.
+				PORTA &= ~(1 << PA7);						// Stop sending PWM-stop
+				pwm_set_speed(128);							//Start charging.
 				if (Bank1 >= 1015)							//if the capacitors are charged fully
 				{
 					state = State_Ready;
@@ -91,10 +101,12 @@ int main(void)
 				PORTB |= (1 << PB2);						//change LEDs to signal that we are ready to fire
 				if (Bank1 < 1015)
 				{
-					pwm_set_speed(50);
+					PORTA &= ~(1 << PA7);
+					pwm_set_speed(128);
 				}else
 				{
-					pwm_set_speed(0);	
+					pwm_set_speed(0);
+					PORTA |= (1 << PD7)								
 				}
 				if (!(PIND & (1 << PD2)) && !(PIND & (1 << PD6)))	//if both buttons are pressed start firing
 				{
@@ -111,12 +123,12 @@ int main(void)
 					PORTD |= (1 << PD5);    // Output HIGH
 
 					TCNT0 = 0;
-					OCR0  = 124;            // 125 counts = 2 ms
+					OCR0  = 249;            // 250 counts = 2 ms
 					TIFR |= (1 << OCF0);    // Clear flag
 
 					TIMSK |= (1 << OCIE0);  // Enable compare interrupt
 
-					TCCR0 = (1 << WGM01) | (1 << CS02);    // CTC mode and a prescaler of 256
+					TCCR0 = (1 << WGM01) | (1 << CS01) | (1 << CS00);    // CTC mode and a prescaler of 64
 				}
 				break;
 				
@@ -153,5 +165,6 @@ void Pins_Init(void)
 	DDRD &= ~((1 << PD2) | (1 << PD6));						//Trigger buttons as inputs 
 	PORTD |= (1 << PD2) | (1 << PD6);						//Enable pull ups 
 	DDRD |= (1 << PD5);										// set trigger output
+	DDRA |= (1 << PA7);										// set PWM-Stop output
 }
 
