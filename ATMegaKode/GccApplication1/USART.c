@@ -12,8 +12,8 @@
 #define TX_BUFFER_SIZE 64
 
 static volatile uint8_t tx_buffer[TX_BUFFER_SIZE];
-static uint8_t tx_write = 0;
-static uint8_t tx_read = 0;
+static volatile uint8_t tx_write = 0;
+static volatile uint8_t tx_read = 0;
 
 ISR(USART_UDRE_vect)
 {
@@ -45,7 +45,7 @@ void USART_Init( unsigned int baud )
 
 uint8_t USART_Print(const uint8_t *data, uint8_t len)
 {
-	uint8_t free = (tx_read - tx_write - 1) % (TX_BUFFER_SIZE-1);
+	uint8_t free = (tx_read - tx_write - 1 + TX_BUFFER_SIZE) % TX_BUFFER_SIZE;
 	uint8_t head = tx_write;
 	
 	if (len > free)

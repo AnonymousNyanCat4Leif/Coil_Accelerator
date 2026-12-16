@@ -10,21 +10,36 @@
 #define VREF_MV 5000UL				// reference voltage in mV
 #define R_TOP 470UL
 #define R_BOT 18UL
-#define ADC_NUM_CH 2
+#define ADC_NUM_CH 1
+volatile uint16_t burst[BURST_N];
+volatile uint8_t  burst_n  = 0;
+volatile uint8_t  burst_on = 0;
+volatile uint8_t  burst_ch = 0;
 
-static const uint8_t adc_channel[ADC_NUM_CH] = { 1, 4 };   // ADC pins to scan
+static const uint8_t adc_channel[ADC_NUM_CH] = { 3 };   // ADC pins to scan
 static volatile uint16_t adc_value[ADC_NUM_CH];
 static volatile uint8_t  adc_index = 0;
 
 ISR(ADC_vect)
 {
-	adc_value[adc_index] = ADC;                 // result of the finished conversion
+	if (burst_on)
+	{
+		// ADMUX still holds the channel that just finished converting
+		if ((ADMUX & 0x1F) == burst_ch && burst_n < BURST_N)
+		burst[burst_n++] = ADC;
 
-	adc_index++;
-	if (adc_index >= ADC_NUM_CH)
-	adc_index = 0;
+		ADMUX = (ADMUX & 0xE0) | burst_ch;
+	}
+	else
+	{	
+		adc_value[adc_index] = ADC;                 // result of the finished conversion
 
-	ADMUX = (ADMUX & 0xE0) | adc_channel[adc_index];   // select next channel
+		adc_index++;
+		if (adc_index >= ADC_NUM_CH)
+		adc_index = 0;
+
+		ADMUX = (ADMUX & 0xE0) | adc_channel[adc_index];   // select next channel
+	}
 	ADCSRA |= (1 << ADSC);                              // start next conversion
 }
 

@@ -12,9 +12,11 @@
 #include <avr/interrupt.h>
 #include <avr/io.h>
 
-#define HDR_BANK   0xA1
-#define HDR_SHUNT  0xA2
-#define HDR_SPEED  0xA3
+#define HDR_BANK1   0xA1
+#define HDR_SPEED  0xA4
+#define HDR_MARK	0xA5
+#define HDR_BURST  0xA6
+
 
 void USART_Init(unsigned int ubrr_value);
 uint8_t USART_Print(const uint8_t *data, uint8_t len);
