@@ -143,6 +143,7 @@ int main(void)
 					}
 				}
 				break;
+		}
 				
 		if (speed_is_ready())
 		{
@@ -152,7 +153,6 @@ int main(void)
 				speed_reset();
 			}
 		}				
-		}
 		if (!burst_on && burst_tx < burst_n)
 		{
 			if (USART_SendU16(HDR_BURST, burst[burst_tx]))

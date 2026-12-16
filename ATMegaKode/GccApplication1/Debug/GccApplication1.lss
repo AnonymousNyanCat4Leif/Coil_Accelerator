@@ -19,15 +19,15 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING
   7 .debug_abbrev 000009a4  00000000  00000000  000016bf  2**0
                   CONTENTS, READONLY, DEBUGGING
-  8 .debug_line   0000090e  00000000  00000000  00002063  2**0
+  8 .debug_line   000008f5  00000000  00000000  00002063  2**0
                   CONTENTS, READONLY, DEBUGGING
-  9 .debug_frame  00000250  00000000  00000000  00002974  2**2
+  9 .debug_frame  00000250  00000000  00000000  00002958  2**2
                   CONTENTS, READONLY, DEBUGGING
- 10 .debug_str    0000054d  00000000  00000000  00002bc4  2**0
+ 10 .debug_str    0000053f  00000000  00000000  00002ba8  2**0
                   CONTENTS, READONLY, DEBUGGING
- 11 .debug_loc    0000052e  00000000  00000000  00003111  2**0
+ 11 .debug_loc    0000052e  00000000  00000000  000030e7  2**0
                   CONTENTS, READONLY, DEBUGGING
- 12 .debug_ranges 000000c0  00000000  00000000  0000363f  2**0
+ 12 .debug_ranges 000000c0  00000000  00000000  00003615  2**0
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
