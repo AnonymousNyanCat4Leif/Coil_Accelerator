@@ -1,0 +1,22 @@
+Reference;Qty;Value;Footprint;Datasheet;LINKS
+C1;1;1uF;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;;
+C2;1;100nF;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm;;
+C3;1;1uF 630V;Capacitor_THT:C_Rect_L31.5mm_W15.0mm_P27.50mm_MKS4;;https://dk.rs-online.com/web/p/filmkondensatorer/1731808?gb=a
+C13;1;47u 25V;Capacitor_THT:CP_Radial_D6.3mm_P2.50mm;;
+D1,D2;2;STTH6006W;Package_TO_SOT_THT:TO-247-2_Vertical;;
+D3;1;1N4746A;Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal;;
+D10;1;1N5819;Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal;https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf;
+D11;1;1N4733A;Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal;;
+J1;1;Cap;TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal;;
+J2;1;CoilGun;TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal;;
+J6;1;Atmega32a;Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical;;
+J7,J8;2;Screw_Terminal_01x02;TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal;;
+Q1;1;IKW75N120CH7;Package_TO_SOT_THT:TO-247-3_Vertical;;https://dk.rs-online.com/web/p/igbt/2732982?gb=a
+R1;1;2.2 10W;Resistor_THT:R_Axial_Power_L48.0mm_W12.5mm_P55.88mm;;https://dk.rs-online.com/web/p/hulmonterede-modstande/6661709?gb=a
+R2;1;10;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;;
+R3,R23;2;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;;
+R22;1;100;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;;
+R24;1;1k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;;
+R25;1;22K;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;;
+R26;1;10K;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;;
+U1;1;TC4427xOA;Package_DIP:DIP-8_W7.62mm;https://ww1.microchip.com/downloads/en/DeviceDoc/20001422G.pdf;https://dk.rs-online.com/web/p/gate-drivere/2070180?gb=a
