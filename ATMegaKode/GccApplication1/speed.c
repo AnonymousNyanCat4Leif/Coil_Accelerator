@@ -16,7 +16,7 @@ volatile uint32_t t_stamp[2];
 volatile uint8_t  edge_count = 0;
 
 
-#define SENSOR_distance_mm 10 //Distance between CNY70
+#define SENSOR_distance_mm 20.6 //Distance between CNY70
 
 void speed_init(void){	
 	DDRD &= ~(1 << PD3); //Sets PD3 as inputs from CNY70

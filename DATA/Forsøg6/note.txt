@@ -1,0 +1,9 @@
+denne gang med 90 V
+hastighed på osciiloscop virker ikke
+strøm på osciiloscop
+
+
+
+
+endnu en test med samme spænding gav 
+1.76 ms mellem input
