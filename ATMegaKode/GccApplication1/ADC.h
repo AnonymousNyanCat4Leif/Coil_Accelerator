@@ -14,8 +14,7 @@
 #include <stdint.h>
 
 // Index into the channel list in ADC.c (not the ADC pin number)
-#define ADC_BANK1   0      // ADC0
-#define ADC_SHUNT1  1      // ADC3
+#define ADC_BANK1   0      // ADC3
 
 //setup for the burst measurement
 #define BURST_N 24		// Number of samples
