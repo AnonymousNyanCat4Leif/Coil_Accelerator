@@ -20,8 +20,8 @@ void pwm_Init(void)
 	// non-inverting
 	TCCR2 |= (1<< COM21);
 	
-	// Prescaler = 64 -> PWM frequency = 976 (CS21 for a prescaler of 8)
-	TCCR2 |= (1<< CS22);
+	// no prescaler -> PWM frequency = 31.25 kHz (CS21 for a prescaler of 8 and 3.9 kHz)
+	TCCR2 |= (1<< CS20);
 	
 	// init motor
 	OCR2 = 0;
