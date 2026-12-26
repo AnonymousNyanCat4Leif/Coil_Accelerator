@@ -1,0 +1,5 @@
+med 60 volt 
+burst og log er umiddelbart fine
+
+
+4.56 ms mellem input, på oscilloscop

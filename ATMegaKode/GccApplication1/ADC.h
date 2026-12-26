@@ -10,8 +10,21 @@
 #define ADC_H_
 
 #include <avr/io.h>
+#include <avr/interrupt.h>
+#include <stdint.h>
 
-void ADC_Init(void);
-uint16_t ADC_Read(uint8_t channel);
+// Index into the channel list in ADC.c (not the ADC pin number)
+#define ADC_BANK1   0      // ADC3
+
+//setup for the burst measurement
+#define BURST_N 24		// Number of samples
+extern volatile uint16_t burst[BURST_N];
+extern volatile uint8_t  burst_n, burst_on, burst_ch;
+
+
+void     ADC_Init(void);
+uint16_t ADC_Get(uint8_t index);   // latest 10-bit 
+uint16_t bank_voltage_dV(uint16_t adc); // translate to acutal voltage for the cap bank
+
 
 #endif /* ADC_H_ */
